@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "d91d043a-2069-4527-ae31-d11b22a6e52a",
+  "alias": "EmployeeCardRequestWebPart",
+  "componentType": "WebPart",
+ 
+  "version": "*",
+  "manifestVersion": 2,
+ 
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",  
+    "group": { "default": "Advanced" },
+    "title": { "default": "Employee Card Request" },
+    "description": { "default": "Employee Card Request" },
+    "officeFabricIconFontName": "BuildIssue",
+    "properties": {
+        "description": "Employee Card Request Service"
+            
+    }
+  }]
+}
