@@ -11,7 +11,7 @@ import * as strings from 'EmployeeCardRequestWebPartStrings';
 import EmployeeCardRequest from './components/EmployeeCardRequest';
 import { IServiceProps } from './components/IServiceProps';
 import { applyDefaults } from "../../utils/defaultHelper";
-import { sp} from "@pnp/sp";
+import { sp } from "@pnp/sp";
 export interface IServiceWebPartProps {
   Apilink: string;
   subscriptionId: string;

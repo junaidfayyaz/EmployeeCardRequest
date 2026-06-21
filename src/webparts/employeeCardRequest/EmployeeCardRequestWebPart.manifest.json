@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
-  "id": "d91d043a-2069-4527-ae31-d11b22a6e52a",
+  "id": "f9d9b601-76de-48df-baf5-3ce48a0fdcf1",
   "alias": "EmployeeCardRequestWebPart",
   "componentType": "WebPart",
  
