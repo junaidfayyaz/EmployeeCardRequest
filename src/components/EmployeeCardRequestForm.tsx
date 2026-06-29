@@ -4,7 +4,11 @@ import {
   TextField,
   PrimaryButton,
   DefaultButton,
+  Dropdown,
+  IDropdownOption,
+  IDropdownStyles
 } from "@fluentui/react";
+import { sp } from "@pnp/sp/presets/all";
 import { WebPartContext } from "@microsoft/sp-webpart-base";
 import "../css/style.css";
 import {
@@ -62,6 +66,27 @@ const EmployeeCardRequestForm: React.FC<IRequestUIFormProps> = (props) => {
   const [showEmptyFileModal, setShowEmptyFileModal] = useState(false);
   const [, setForceUpdater] = useState(0);
 
+  const [departmentEnglishOptions, setDepartmentEnglishOptions] = useState<IDropdownOption[]>([]);
+  const [departmentArabicOptions, setDepartmentArabicOptions] = useState<IDropdownOption[]>([]);
+
+  const dropdownStyles: Partial<IDropdownStyles> = {
+    title: {
+      selectors: {
+        '::after': {
+          border: 'none !important',
+          outline: 'none !important'
+        }
+      }
+    },
+    caretDownWrapper: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: '100%',
+      top: 0
+    }
+  };
+
   let fileInfo: HTMLInputElement;
   function handleInputChange(field: string, value: any) {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -116,7 +141,30 @@ const EmployeeCardRequestForm: React.FC<IRequestUIFormProps> = (props) => {
   }
   React.useEffect(() => {
     _getUserRecId(props.CurrentUserEmail, "requestedBy_key"); 
+    fetchDepartments();
   }, []);
+
+  const fetchDepartments = async () => {
+    try {
+      const items = await sp.web.lists.getByTitle("EmployeeCardReqDepartment").items.select("DepartmentInEnglish", "DepartmentInArabic").get();
+      const engOptions: IDropdownOption[] = items.filter(item => item.DepartmentInEnglish).map(item => ({
+        key: item.DepartmentInEnglish,
+        text: item.DepartmentInEnglish
+      }));
+      const arOptions: IDropdownOption[] = items.filter(item => item.DepartmentInArabic).map(item => ({
+        key: item.DepartmentInArabic,
+        text: item.DepartmentInArabic
+      }));
+
+      const uniqueEngOptions = Array.from(new Set(engOptions.map(a => a.text))).map(text => ({key: text, text: text}));
+      const uniqueArOptions = Array.from(new Set(arOptions.map(a => a.text))).map(text => ({key: text, text: text}));
+
+      setDepartmentEnglishOptions(uniqueEngOptions);
+      setDepartmentArabicOptions(uniqueArOptions);
+    } catch (e) {
+      console.error("Error fetching departments", e);
+    }
+  };
 
   const displayName = props.userprofileAD?.displayName;
 
@@ -225,6 +273,24 @@ const EmployeeCardRequestForm: React.FC<IRequestUIFormProps> = (props) => {
 
     forceUpdate();
   };
+  
+  const onDropdownChange = (event: React.FormEvent<HTMLDivElement>, item: IDropdownOption | undefined, column: string) => {
+    if (item) {
+      setFormData((prev) => ({
+        ...prev,
+        [column]: item.key as string,
+      }));
+      setErrors((prevErrors) => {
+        const newErrors = { ...prevErrors };
+        if (newErrors[column]) {
+          delete newErrors[column];
+        }
+        return newErrors;
+      });
+      forceUpdate();
+    }
+  };
+
   const forceUpdate = () => setForceUpdater((prev) => prev + 1);
   const removeAttachment = (fileName: string) => {
     // Filter out the file to remove
@@ -451,21 +517,21 @@ const EmployeeCardRequestForm: React.FC<IRequestUIFormProps> = (props) => {
               className={`form-text ${errors.mobileNumber ? "error-field" : ""}`}
             />
 
-            <TextField
+            <Dropdown
               label={isAr ? "القسم بالإنجليزية *" : "Department in English *"}
-              value={formData.departmentEnglish}
-              onChange={(ev, newValue) =>
-                updateFormData(ev, newValue, "departmentEnglish")
-              }
+              selectedKey={formData.departmentEnglish}
+              onChange={(ev, item) => onDropdownChange(ev, item, "departmentEnglish")}
+              options={departmentEnglishOptions}
+              styles={dropdownStyles}
               className={`form-text ${errors.departmentEnglish ? "error-field" : ""}`}
             />
 
-            <TextField
+            <Dropdown
               label={isAr ? "القسم بالعربية *" : "Department in Arabic *"}
-              value={formData.departmentArabic}
-              onChange={(ev, newValue) =>
-                updateFormData(ev, newValue, "departmentArabic")
-              }
+              selectedKey={formData.departmentArabic}
+              onChange={(ev, item) => onDropdownChange(ev, item, "departmentArabic")}
+              options={departmentArabicOptions}
+              styles={dropdownStyles}
               className={`form-text ${errors.departmentArabic ? "error-field" : ""}`}
             />
           </div>

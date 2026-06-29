@@ -38,7 +38,7 @@
     "scriptResources": {
       "employee-card-request-web-part": {
         "type": "path",
-        "path": "employee-card-request-web-part_c2921bfb76d8468fe8a3.js"
+        "path": "employee-card-request-web-part_83821dce60424e3a7cdd.js"
       },
       "@microsoft/sp-property-pane": {
         "type": "component",

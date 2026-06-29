@@ -908,6 +908,24 @@ i.ms-DatePicker-event--with-label.msDatePickerDisabled {
   padding-bottom: 20px;
 }
 
+.maincontainer .ms-Dropdown-title::after,
+.maincontainer .ms-Dropdown:hover .ms-Dropdown-title::after,
+.maincontainer .ms-Dropdown:focus::after,
+.maincontainer .ms-Dropdown:focus-within .ms-Dropdown-title::after,
+.maincontainer .ms-Dropdown:active .ms-Dropdown-title::after {
+  border: none !important;
+  outline: none !important;
+}
+
+.maincontainer .ms-Dropdown-caretDownWrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  top: 0 !important;
+}
+
+
 /****** ResponsiveNess ***********/
 @media (max-width:550px) {
   .container.breadcrumb-container>.row {
