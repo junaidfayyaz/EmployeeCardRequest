@@ -137,6 +137,7 @@ const EmployeeCardRequestForm: React.FC<IRequestUIFormProps> = (props) => {
     setErrors({});
     if (!validateForm()) return;
     setShowSubmitbtn(true);
+    console.log("Submitted Data: ", formData);
     await props.onSave(formData);
   }
   React.useEffect(() => {
@@ -435,7 +436,7 @@ const EmployeeCardRequestForm: React.FC<IRequestUIFormProps> = (props) => {
             >
               <PeoplePicker
                 context={peoplePickerContext}
-                titleText={isAr ? "متلقي الخدمة *" : "Submitted For *"}
+                titleText={isAr ? "متلقي الخدمة *" : "Submitted Fors *"}
                 //titleText={isAr ? "متلقي الخدمة *" : "Submitted For *"}
                 personSelectionLimit={1}
                 groupName={""}

@@ -32740,10 +32740,13 @@ var EmployeeCardRequestWebPart = /** @class */ (function (_super) {
                 Object(_utils_defaultHelper__WEBPACK_IMPORTED_MODULE_6__[/* applyDefaults */ "e"])(this.properties, {
                     // API related
                     Apilink: "https://mcitstgapim.mcit.gov.qa/ITSM/newIncident",
+                    //Apilink: "https://mcitprodapim.mcit.gov.qa/IvantiServiceRequest/new",
                     attachmentApilink: "https://mcitstgapim.mcit.gov.qa/ivantitestattachment/newattachment",
                     UserRecIdApilink: "https://mcitstgapim.mcit.gov.qa/ITSM/employeeByEmail",
                     Authorization: "api-key 21149AFFFF0046C0BCFEDAC94D46D452",
                     subscriptionId: "162D61C5A3B943EE92F8F02BE7DB372B",
+                    //new
+                    //subscriptionId: "EA2D38E732164404B892BA09C4219F39",
                     OcpApimKey: "ba47658772b3473cbd9eb045e856e9fc",
                     paramFullNameArabic: "par-6CAA98AE30824B79BF97EBB6544CF7FE",
                     paramQidOrPassport: "par-99C2EB103AE844D6AE8CC6E41F0F4743",
@@ -45624,6 +45627,7 @@ var EmployeeCardRequestForm = function (props) {
                         if (!validateForm())
                             return [2 /*return*/];
                         setShowSubmitbtn(true);
+                        console.log("Submitted Data: ", formData);
                         return [4 /*yield*/, props.onSave(formData)];
                     case 1:
                         _a.sent();
@@ -45904,7 +45908,7 @@ var EmployeeCardRequestForm = function (props) {
                 react__WEBPACK_IMPORTED_MODULE_0__["createElement"]("div", { className: "fieldContainer" },
                     react__WEBPACK_IMPORTED_MODULE_0__["createElement"](_fluentui_react__WEBPACK_IMPORTED_MODULE_1__[/* TextField */ "e"], { type: "text", label: isAr ? "تم التقديم بواسطة" : "Submitted By", className: "form-text", readOnly: true, value: (_e = props.userprofileAD) === null || _e === void 0 ? void 0 : _e.displayName }),
                     react__WEBPACK_IMPORTED_MODULE_0__["createElement"]("div", { className: "people-picker-wrapper ".concat(errors.requestedFor ? "error-border" : "") },
-                        react__WEBPACK_IMPORTED_MODULE_0__["createElement"](_pnp_spfx_controls_react_lib_PeoplePicker__WEBPACK_IMPORTED_MODULE_7__[/* PeoplePicker */ "e"], { context: peoplePickerContext, titleText: isAr ? "متلقي الخدمة *" : "Submitted For *", 
+                        react__WEBPACK_IMPORTED_MODULE_0__["createElement"](_pnp_spfx_controls_react_lib_PeoplePicker__WEBPACK_IMPORTED_MODULE_7__[/* PeoplePicker */ "e"], { context: peoplePickerContext, titleText: isAr ? "متلقي الخدمة *" : "Submitted Fors *", 
                             //titleText={isAr ? "متلقي الخدمة *" : "Submitted For *"}
                             personSelectionLimit: 1, groupName: "", groupId: "dc13989d-32f7-4c11-8828-15aea8d11808", defaultSelectedUsers: [formData.requestedFor], showtooltip: true, disabled: false, searchTextLimit: 1, onChange: function (e) {
                                 _getPeoplePickerItems(e, "requestedFor", "requestedFor_Title", "requestedFor_key");
